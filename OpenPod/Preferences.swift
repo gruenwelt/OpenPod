@@ -7,6 +7,7 @@ struct Preferences: View {
     @AppStorage("appearance") private var appearance = PodTheme.system
     @ObservedObject var player:Player
     let s:Server?
+    @ObservedObject private var radioFavorites = RadioFavorites.shared
     let connect, disconnect, showDemo: () -> Void
     @Environment(\.dismiss) var dismiss
     @ObservedObject var media = Media.shared
@@ -190,9 +191,17 @@ struct Preferences: View {
                     stations = RadioFavorites.shared.sorted(loaded)
                     if stations.isEmpty { note = "No radio stations configured on Navidrome." }
                 } } label: { Label("Load internet radio",systemImage:"antenna.radiowaves.left.and.right") }
-                ForEach(Reply.Radio.countries(stations),id:\.self) { code in
-                    NavigationLink(StationName.country(code)) {
-                        List { radioButtons(stations.filter { $0.info.code == code },server) }.navigationTitle(StationName.country(code))
+                if !stations.isEmpty {
+                    ForEach(RadioFolder.folders(stations)) { folder in
+                        NavigationLink {
+                            List {
+                                let contents = folder.stations(in:stations,favorites:radioFavorites.ids)
+                                if contents.isEmpty { Label("Add to favorites",systemImage:"heart") }
+                                radioButtons(contents,server)
+                            }.navigationTitle(folder.title)
+                        } label: {
+                            Label(folder.title,systemImage:folder == .favorites ? "heart.fill" : "globe")
+                        }
                     }
                 }
                 radioButtons(stations.filter { $0.info.code == nil },server)

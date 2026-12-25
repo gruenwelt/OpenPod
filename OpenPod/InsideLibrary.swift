@@ -290,7 +290,7 @@ struct InsideLibrary: View {
     }
 
     func choose(_ key:String) {
-        radioCountry = nil; selection = key
+        radioFolder = .root; selection = key
         query = ""; artist = ""; album = ""; sortKey = key == "Recently Played" ? "Last played" : key == "Navidrome" ? defaultSort : ""; ascending = key != "Recently Played"
         refresh += 1
     }
@@ -406,12 +406,12 @@ struct InsideLibrary: View {
     }
 
     @ViewState private var stations = [Reply.Radio]()
-    @ViewState private var radioCountry:String?
+    @ViewState private var radioFolder:RadioFolder = .root
     private var radioMatches:[Reply.Radio] {
         stations.filter { query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) || ($0.info.code.map(StationName.country) ?? "").localizedCaseInsensitiveContains(query) }
     }
     private var visibleStations:[Reply.Radio] {
-        radioFavorites.sorted(radioMatches.filter { $0.info.code == radioCountry })
+        radioFavorites.sorted(radioFolder.stations(in:radioMatches,favorites:radioFavorites.ids))
     }
     func tune(_ station:Reply.Radio) {
         guard let server else { return }
@@ -423,22 +423,30 @@ struct InsideLibrary: View {
             if selection == "Radio", server != nil {
                 VStack(spacing:0) {
                     HStack {
-                        if let code = radioCountry {
-                            Button { radioCountry=nil;query="" } label:{ Label("Radio",systemImage:"chevron.left") }
-                            Spacer();Text(StationName.country(code));Spacer()
+                        if radioFolder != .root {
+                            Button { radioFolder = .root;query="" } label:{ Label("Radio",systemImage:"chevron.left") }
+                            Spacer();Text(radioFolder.title);Spacer()
                         } else { Text("Radio") }
                     }.padding(.horizontal,8).frame(maxWidth:.infinity).frame(height:24).background(chrome)
                     if loading { ProgressView().padding() }
-                    else if radioMatches.isEmpty || (radioCountry != nil && visibleStations.isEmpty) {
+                    else if radioFolder == .favorites && visibleStations.isEmpty && query.isEmpty {
+                        Label("Add to favorites",systemImage:"heart").padding()
+                    } else if radioMatches.isEmpty || (radioFolder != .root && visibleStations.isEmpty) {
                         Text(NSLocalizedString(message.isEmpty ? (stations.isEmpty ? "No radio stations configured on Navidrome." : "No matching stations") : message,comment:"")).padding()
                         Button("Refresh") { refresh += 1 }.buttonStyle(.bordered)
                     } else {
                         ScrollView {
                             LazyVStack(spacing:0) {
-                                if radioCountry == nil {
-                                    ForEach(Reply.Radio.countries(radioMatches),id:\.self) { code in
-                                        Button { radioCountry=code;query="" } label:{
-                                            HStack { Image(systemName:"globe");Text(StationName.country(code));Spacer();Image(systemName:"chevron.right") }
+                                if radioFolder == .root {
+                                    ForEach(RadioFolder.folders(radioMatches)) { folder in
+                                        Button { radioFolder=folder;query="" } label:{
+                                            HStack {
+                                                if folder == .favorites { Image(systemName:"heart.fill").foregroundStyle(.pink) }
+                                                else { Image(systemName:"globe") }
+                                                Text(folder.title)
+                                                Spacer()
+                                                Image(systemName:"chevron.right")
+                                            }
                                                 .padding(.horizontal,12).frame(height:40).contentShape(Rectangle())
                                         }
                                         Divider()
@@ -582,7 +590,7 @@ struct InsideLibrary: View {
             Spacer()
             if let batch = media.batchName {
                 Text("Downloading \(batch) · \(media.batchDone)/\(media.batchTotal)").font(.caption).lineLimit(1)
-            } else if selection == "Radio" { Text(String(radioCountry == nil ? radioMatches.count : visibleStations.count) + " " + NSLocalizedString("Radio stations",comment:"")).font(.caption) }
+            } else if selection == "Radio" { Text(String(radioFolder == .root ? radioMatches.count : visibleStations.count) + " " + NSLocalizedString("Radio stations",comment:"")).font(.caption) }
             else { Text(String(rows.count) + " " + NSLocalizedString(rows.count == 1 ? "Song" : "Songs",comment:"") + " · " + time(rows.reduce(0){ $0 + ($1.duration ?? 0) })).font(.caption).lineLimit(1) }
             Spacer()
             key("clock.arrow.circlepath","Recently played",active:selection == "Recently Played") { choose("Recently Played") }

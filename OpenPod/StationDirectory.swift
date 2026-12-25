@@ -38,3 +38,35 @@ extension Reply.Radio {
         }
     }
 }
+
+enum RadioFolder: Equatable, Identifiable {
+    case root, favorites, country(String)
+
+    var id: String {
+        switch self {
+        case .root: return "radio:"
+        case .favorites: return "radio:favorites"
+        case .country(let code): return "country:" + code
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .root: return NSLocalizedString("Radio", comment:"")
+        case .favorites: return NSLocalizedString("Favorites", comment:"Radio favorites")
+        case .country(let code): return StationName.country(code)
+        }
+    }
+
+    static func folders(_ stations:[Reply.Radio]) -> [Self] {
+        [.favorites] + Reply.Radio.countries(stations).map(Self.country)
+    }
+
+    func stations(in all:[Reply.Radio], favorites:Set<String>) -> [Reply.Radio] {
+        switch self {
+        case .root: return all.filter { $0.info.code == nil }
+        case .favorites: return all.filter { favorites.contains($0.id) }
+        case .country(let code): return all.filter { $0.info.code == code }
+        }
+    }
+}

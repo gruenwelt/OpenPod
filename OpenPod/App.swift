@@ -452,11 +452,13 @@ struct Page {
     var action: String
     var stations = [Reply.Radio]()
     var cursor = 0
-    var radioCountry: String?
-    static func radio(_ stations:[Reply.Radio],country:String? = nil) -> Page {
-        let folders = country == nil ? Reply.Radio.countries(stations).map { Record(id:"country:"+$0,name:StationName.country($0)) } : []
-        let entries = stations.filter { $0.info.code == country }.map { Record(id:$0.id,name:$0.displayName,artist:$0.tagLine.isEmpty ? nil : $0.tagLine) }
-        return Page(title:country.map(StationName.country) ?? NSLocalizedString("Radio",comment:""),rows:folders+entries,action:"radio",stations:stations,radioCountry:country)
+    var radioFolder: RadioFolder = .root
+    static func radio(_ stations:[Reply.Radio],folder:RadioFolder = .root,favorites:Set<String> = []) -> Page {
+        let folders = folder == .root ? RadioFolder.folders(stations).map { Record(id:$0.id,name:$0.title) } : []
+        let entries = folder.stations(in:stations,favorites:favorites).map {
+            Record(id:$0.id,name:$0.displayName,artist:$0.tagLine.isEmpty ? nil : $0.tagLine)
+        }
+        return Page(title:folder.title,rows:folders+entries,action:"radio",stations:stations,radioFolder:folder)
     }
 }
 struct Deck: View {
@@ -605,6 +607,7 @@ struct Deck: View {
             artwork = player.track?.coverArt.flatMap { server?.url("getCoverArt",["id":$0,"size":String(Options.number("art",600))]) }
         }
         .onAppear { radioFavorites.use(server) }
+        .onChange(of:radioFavorites.ids) { _,_ in refreshRadioPages() }
         .onChange(of:server?.scope) { _,_ in radioFavorites.use(server) }
     }
     var modalVisible: Bool { signingIn || searching || !player.issue.isEmpty }
@@ -727,6 +730,10 @@ struct Deck: View {
                 Slider(value:Binding(get:{player.seconds},set:{player.seek($0)}),in:0...max(1,player.duration))
                 Text(String(format:"%d:%02d   /   %d:%02d",Int(player.seconds)/60,Int(player.seconds)%60,Int(player.duration)/60,Int(player.duration)%60)).monospacedDigit()
                 }
+            } else if page.radioFolder == .favorites && page.rows.isEmpty {
+                Spacer()
+                Label("Add to favorites",systemImage:"heart").font(.subheadline)
+                Spacer()
             } else {
                 HStack(spacing:2) {
                 ScrollViewReader { reader in
@@ -740,7 +747,7 @@ struct Deck: View {
                                     guard let current = page.rows.firstIndex(where:{ $0.id == item.id && $0.resultType == item.resultType }) else { return }
                                     feedback.press();select(current)
                                 },hold:{
-                                    if page.action == "radio", !item.id.hasPrefix("country:") {
+                                    if page.action == "radio", page.stations.contains(where:{ $0.id == item.id }) {
                                         feedback.press();toggleRadioFavorite(item.id)
                                     } else if let request=collectionTarget(for:item) {
                                         feedback.press();pendingCollection=request
@@ -766,7 +773,7 @@ struct Deck: View {
                                         if item.starred != nil && (page.action == "songs" || item.resultType == "Song") {
                                             Image(systemName:"heart.fill").font(.caption).accessibilityLabel("Favorite")
                                         }
-                                        if page.action == "radio", radioFavorites.isFavorite(item.id) {
+                                        if page.action == "radio", item.id == RadioFolder.favorites.id || radioFavorites.isFavorite(item.id) {
                                             Image(systemName:"heart.fill").font(.caption).accessibilityLabel("Favorite radio station")
                                         }
                                         if page.action == "menu" && item.label == "Shuffle songs" && player.shuffle {
@@ -868,8 +875,8 @@ struct Deck: View {
         let row = page.rows[i]
         switch page.action {
         case "radio":
-            if row.id.hasPrefix("country:") {
-                pages.append(Page.radio(page.stations,country:String(row.id.dropFirst(8))))
+            if page.radioFolder == .root, let folder = RadioFolder.folders(page.stations).first(where:{ $0.id == row.id }) {
+                pages.append(Page.radio(page.stations,folder:folder,favorites:radioFavorites.ids))
                 return
             }
             guard let server,let station=page.stations.first(where:{$0.id==row.id}) else { return }
@@ -925,12 +932,16 @@ struct Deck: View {
 
     func toggleRadioFavorite(_ id:String) {
         radioFavorites.toggle(id)
+    }
+
+    func refreshRadioPages() {
         for p in pages.indices where pages[p].action == "radio" {
             let current = pages[p].rows.indices.contains(pages[p].cursor) ? pages[p].rows[pages[p].cursor].id : nil
             let sorted = radioFavorites.sorted(pages[p].stations)
-            pages[p] = Page.radio(sorted,country:pages[p].radioCountry)
+            let previous = pages[p].cursor
+            pages[p] = Page.radio(sorted,folder:pages[p].radioFolder,favorites:radioFavorites.ids)
             if let current, let index = pages[p].rows.firstIndex(where:{ $0.id == current }) { pages[p].cursor = index }
-            else { pages[p].cursor = min(pages[p].cursor,max(0,sorted.count-1)) }
+            else { pages[p].cursor = min(previous,max(0,pages[p].rows.count-1)) }
         }
     }
 
