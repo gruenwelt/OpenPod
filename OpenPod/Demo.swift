@@ -13,7 +13,6 @@ struct DemoTour: View {
     var body: some View {
         GeometryReader { geo in
             let inside = min(geo.size.width,geo.size.height) >= 490
-            let expanded = inside
             VStack(spacing:6) {
                 HStack {
                     Image("WheelLogo")
@@ -21,16 +20,27 @@ struct DemoTour: View {
                         .frame(width:28,height:28)
                         .clipShape(RoundedRectangle(cornerRadius:6,style:.continuous))
                         .accessibilityHidden(true)
-                    Text("openPod").bold()
+                    Text("openPod").bold().lineLimit(1).minimumScaleFactor(0.8)
                     Spacer()
-                    Button(expanded ? LocalizedStringKey("Done") : LocalizedStringKey("Skip"),action:finish).frame(minHeight:40)
-                }.padding(.horizontal,16)
+                    Button(action:finish) {
+                        Text(inside ? LocalizedStringKey("Done") : LocalizedStringKey("Skip"))
+                            .fontWeight(.semibold)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .frame(minWidth:44)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                }
+                .padding(.horizontal,inside ? 48 : 36)
+                .padding(.top,10)
                 if failed {
                     Spacer()
                     Button("Demo unavailable. Try again.") { complete = false; failed = false; ready = false; retry += 1 }
                     Spacer()
                 } else {
-                    PlayerPreview(expanded:expanded, dark:scheme == .dark, complete:$complete, failed:$failed, ready:$ready)
+                    PlayerPreview(expanded:inside, dark:scheme == .dark, complete:$complete, failed:$failed, ready:$ready)
                         .id(retry)
                         .overlay { if !ready { ProgressView() } }
                         .task(id:retry) {
