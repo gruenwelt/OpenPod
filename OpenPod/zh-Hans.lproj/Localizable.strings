@@ -295,3 +295,7 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "仅 Wi-Fi 下载";
 "Your music. One wheel." = "您的音乐。一个轮盘。";
+"Play Song" = "播放歌曲";
+"Play Radio Station" = "播放广播电台";
+"Play ${song}" = "播放${song}";
+"Play ${station}" = "播放${station}";

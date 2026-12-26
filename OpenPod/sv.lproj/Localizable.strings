@@ -295,3 +295,7 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Endast Wi-Fi nedladdningar";
 "Your music. One wheel." = "Din musik. En djuvel.";
+"Play Song" = "Spela låt";
+"Play Radio Station" = "Spela radiostation";
+"Play ${song}" = "Spela ${song}";
+"Play ${station}" = "Spela ${station}";

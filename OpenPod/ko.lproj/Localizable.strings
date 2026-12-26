@@ -295,3 +295,7 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Wi-Fi 만 다운로드";
 "Your music. One wheel." = "내 음악. 하나의 휠.";
+"Play Song" = "노래 재생";
+"Play Radio Station" = "라디오 방송국 재생";
+"Play ${song}" = "${song} 재생";
+"Play ${station}" = "${station} 재생";

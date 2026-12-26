@@ -295,3 +295,7 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Wi-Fi でのみダウンロード";
 "Your music. One wheel." = "あなたの音楽。ワンホイール";
+"Play Song" = "曲を再生";
+"Play Radio Station" = "ラジオ局を再生";
+"Play ${song}" = "${song}を再生";
+"Play ${station}" = "${station}を再生";

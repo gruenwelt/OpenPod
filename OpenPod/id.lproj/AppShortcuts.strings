@@ -1,0 +1,4 @@
+"Play a song in ${applicationName}" = "Putar lagu di ${applicationName}";
+"Play the song ${song} in ${applicationName}" = "Putar lagu ${song} di ${applicationName}";
+"Play radio in ${applicationName}" = "Putar radio di ${applicationName}";
+"Play ${station} radio in ${applicationName}" = "Putar stasiun ${station} di ${applicationName}";

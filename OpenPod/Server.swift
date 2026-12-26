@@ -84,6 +84,7 @@ struct Reply: Decodable {
     struct Failure: Decodable { let message: String }
     let status: String
     var error: Failure?
+    var song: Record?
     var albumList2, searchResult3, starred2, playlists, playlist, randomSongs: List?
 }
 struct ConnectionIssue: LocalizedError {

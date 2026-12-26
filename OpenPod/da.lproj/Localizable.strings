@@ -295,3 +295,7 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Kun Wi-Fi downloads";
 "Your music. One wheel." = "Din musik. Et hjul.";
+"Play Song" = "Afspil sang";
+"Play Radio Station" = "Afspil radiostation";
+"Play ${song}" = "Afspil ${song}";
+"Play ${station}" = "Afspil ${station}";

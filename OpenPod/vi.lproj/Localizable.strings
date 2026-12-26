@@ -295,3 +295,7 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Chỉ tải Wi-Fi";
 "Your music. One wheel." = "Âm nhạc của bạn. Một bánh xe.";
+"Play Song" = "Phát bài hát";
+"Play Radio Station" = "Phát đài phát thanh";
+"Play ${song}" = "Phát ${song}";
+"Play ${station}" = "Phát ${station}";
