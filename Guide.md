@@ -1,6 +1,6 @@
 # openPod feature guide
 
-Open **Settings** on the cover display or **Gear** on the inside display. Account-specific sections appear after sign-in.
+Open **Settings** on the cover display or **Gear** on the inside display. Server settings appear after you connect to Navidrome.
 
 On first launch, watch the click wheel select a song and open Track tools. Unfold iPhone Duo when prompted to continue on the inside display, or tap Skip to connect directly. Use Settings → Support → Show demo to see it again. The demo uses a separate public library. Its favorites, playlists and ratings reset when it closes. Under Settings → Theme → Appearance choose System (the default), Light or Dark. Settings → Support → Rate openPod opens the review page on App Store installations. Version, privacy and license details are at the bottom of Settings.
 
@@ -14,11 +14,15 @@ Choose **Lyrics**, then **Show lyrics**. Timed lines follow playback and tapping
 
 Long-press the wheel **Previous** or **Next** buttons (or the inside round buttons) to seek backward or forward through the current track.
 
-## Siri and Shortcuts
+## Shortcuts
 
-Sign in to Navidrome and save the connection. In Shortcuts, choose openPod and add **Play Song** or **Play Radio Station**. Search by title and select the item. Radio stations use their display names, with favorites first. A shortcut is tied to the saved server and account. A song shortcut also uses the selected library.
+Connect openPod to your Navidrome server, then open the Shortcuts app on your iPhone.
 
-Try “Siri, play radio in openPod” or “Siri, play a song in openPod.” For a specific station, save the shortcut with a name like **Morning Radio** and say “Siri, Morning Radio.”
+1. Create a shortcut and search for **openPod** in the action picker.
+2. Choose **Play Song** or **Play Radio Station**. Select a song or station from your library. Station names omit country prefixes and tags, and favorites appear first.
+3. Save the shortcut and tap it to test playback. If you change servers or accounts, select the item again. For songs, also check the selected music library.
+
+The [website examples](https://open-pod.de/#shortcuts) play items from the public demo library in your browser. They do not invoke Siri. Direct Siri voice commands have not been verified on a physical iPhone.
 
 To start radio after an alarm, use Shortcuts → Automation → Alarm → Is Stopped. Pick the alarm, choose Run Immediately and add the saved shortcut. Keep a normal alarm sound in Clock. Radio playback depends on the network, the station and media volume. Unlock the iPhone once after restarting it so openPod can read the saved login.
 
