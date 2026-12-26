@@ -16,6 +16,11 @@ struct DemoTour: View {
             let expanded = inside
             VStack(spacing:6) {
                 HStack {
+                    Image("WheelLogo")
+                        .resizable()
+                        .frame(width:28,height:28)
+                        .clipShape(RoundedRectangle(cornerRadius:6,style:.continuous))
+                        .accessibilityHidden(true)
                     Text("openPod").bold()
                     Spacer()
                     Button(expanded ? LocalizedStringKey("Done") : LocalizedStringKey("Skip"),action:finish).frame(minHeight:40)
