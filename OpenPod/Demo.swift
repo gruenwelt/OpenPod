@@ -47,8 +47,9 @@ struct DemoTour: View {
         return HStack {
             Image("WheelLogo")
                 .resizable()
-                .frame(width:28,height:28)
-                .clipShape(RoundedRectangle(cornerRadius:6,style:.continuous))
+                .scaledToFit()
+                .frame(width:24,height:31)
+                .foregroundStyle(.primary)
                 .accessibilityHidden(true)
             Text("openPod").bold().lineLimit(1).minimumScaleFactor(0.8)
             Spacer()
