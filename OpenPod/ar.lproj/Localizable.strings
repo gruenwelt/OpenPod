@@ -66,6 +66,7 @@
 "Delete playlist" = "حذف قائمة التشغيل";
 "Delete this playlist from Navidrome?" = "حذف هذه القائمة من Navidrome؟";
 "Demo" = "عرض تجريبي";
+"Demo complete" = "اكتمل العرض التوضيحي";
 "Demo unavailable. Try again." = "العرض التجريبي غير متاح. حاول مرة أخرى.";
 "Disconnect" = "فصل الاتصال";
 "Done" = "تم";
@@ -164,7 +165,7 @@
 "Now playing" = "قيد التشغيل";
 "OK" = "OK";
 "Off" = "مغلق";
-"Offline · " = "خطأ · ";
+"Offline · " = "دون اتصال · ";
 "On" = "مفتوح";
 "Open" = "فتح";
 "Open library" = "فتح المكتبة";

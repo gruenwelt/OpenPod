@@ -2,7 +2,13 @@
 
 Open **Settings** on the cover display or **Gear** on the inside display. Server settings appear after you connect to Navidrome.
 
-On first launch, watch the click wheel select a song and open Track tools. Unfold iPhone Duo when prompted to continue on the inside display, or tap Skip to connect directly. Use Settings → Support → Show demo to see it again. The demo uses a separate public library. Its favorites, playlists and ratings reset when it closes. Under Settings → Theme → Appearance choose System (the default), Light or Dark. Settings → Support → Rate openPod opens the review page on App Store installations. Version, privacy and license details are at the bottom of Settings.
+On first launch, watch the click wheel select a song and open Track tools. Unfold iPhone Duo when prompted to continue on the inside display, or tap **Skip** to connect directly.
+
+The inside tour demonstrates the player, library, radio and Settings. Use the arrows to revisit or skip a step, pause to look around, or tap the gear below the player to jump to Settings. The settings shown are examples. They leave your preferences and server untouched.
+
+When the tour finishes, **Done** turns green with a checkmark. Tap it to leave or try the player with the public demo library. Its favorites, playlists and ratings reset when you close the demo. To watch again, choose **Settings → Support → Show demo**.
+
+Under **Settings → Theme → Appearance**, choose System (the default), Light or Dark. **Settings → About → Rate openPod** opens the review page on App Store installations. Version, privacy and license details are at the bottom of Settings.
 
 ## Play and discover
 

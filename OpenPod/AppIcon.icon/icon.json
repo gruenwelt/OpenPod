@@ -1,0 +1,48 @@
+{
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "Wheel.svg",
+          "name": "Wheel",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:0.90588,0.92549,0.94902,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "name": "openPod",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.76
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.13
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  },
+  "fill-specializations": [
+    {
+      "value": {
+        "automatic-gradient": "extended-srgb:0.40588,0.47843,0.53725,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "automatic-gradient": "extended-srgb:0.21569,0.28235,0.34510,1.00000"
+      }
+    }
+  ]
+}

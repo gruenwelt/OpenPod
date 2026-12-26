@@ -66,6 +66,7 @@
 "Delete playlist" = "プレイリストを削除";
 "Delete this playlist from Navidrome?" = "Navidrome からこのプレイリストを削除しますか？";
 "Demo" = "デモ";
+"Demo complete" = "デモが完了しました";
 "Demo unavailable. Try again." = "デモ利用不可。もう一度試してください";
 "Disconnect" = "切断";
 "Done" = "完了";
