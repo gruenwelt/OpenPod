@@ -64,12 +64,11 @@ import AVFoundation
 import Combine
 
 @main struct OpenPodApp: App {
-    @StateObject private var player = Player.shared
+    @StateObject private var player = Player()
     var body: some Scene { WindowGroup { Deck(player:player) } }
 }
 
 @MainActor final class Player: ObservableObject {
-    static let shared = Player()
     let audio = AVQueuePlayer()
     private var interruptions: AnyCancellable?
     private var resumeAfterInterruption = false
@@ -674,7 +673,7 @@ struct Deck: View {
                 _ = try await s.get("ping")
                 player.reset()
                 password = ""; prefsRevision += 1; server = s; signingIn = false; pages = [pages[0]]
-                do { try Vault.save(s); PodShortcuts.refresh() }
+                do { try Vault.save(s) }
                 catch {
                     player.issue = "Connected for this session. Keychain couldn’t save this login (\((error as NSError).code)). A previous saved login may return on restart."
                 }
@@ -978,7 +977,7 @@ struct Deck: View {
             if player.radio { preferences = true } else { toolsFor = player.track }
         case "Disconnect":
             player.reset(); prefsRevision += 1; self.server = nil; query = ""; pages = [pages[0]]; source = "Library"
-            do { try Vault.clear(); PodShortcuts.refresh() }
+            do { try Vault.clear() }
             catch { player.issue = "Disconnected, but Keychain couldn’t remove the saved login (\((error as NSError).code)). It may return on restart." }
         case "Now playing":
             if player.radio { now(); return }

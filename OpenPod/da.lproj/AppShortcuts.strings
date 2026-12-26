@@ -1,4 +1,0 @@
-"Play a song in ${applicationName}" = "Afspil en sang i ${applicationName}";
-"Play the song ${song} in ${applicationName}" = "Afspil sangen ${song} i ${applicationName}";
-"Play radio in ${applicationName}" = "Afspil radio i ${applicationName}";
-"Play ${station} radio in ${applicationName}" = "Afspil radiostationen ${station} i ${applicationName}";

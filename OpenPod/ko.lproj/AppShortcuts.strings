@@ -1,4 +1,0 @@
-"Play a song in ${applicationName}" = "${applicationName}에서 노래 재생해 줘";
-"Play the song ${song} in ${applicationName}" = "${applicationName}에서 노래 ${song} 재생해 줘";
-"Play radio in ${applicationName}" = "${applicationName}에서 라디오 틀어 줘";
-"Play ${station} radio in ${applicationName}" = "${applicationName}에서 라디오 방송국 ${station} 틀어 줘";

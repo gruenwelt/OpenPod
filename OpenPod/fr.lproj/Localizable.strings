@@ -295,7 +295,3 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Téléchargements Wi-Fi uniquement";
 "Your music. One wheel." = "Votre musique. Une seule molette.";
-"Play Song" = "Lire un morceau";
-"Play Radio Station" = "Écouter une station";
-"Play ${song}" = "Écouter ${song}";
-"Play ${station}" = "Écouter ${station}";

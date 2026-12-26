@@ -295,7 +295,3 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Только Wi-Fi скачивания";
 "Your music. One wheel." = "Ваша музыка. Одно колесо.";
-"Play Song" = "Включить песню";
-"Play Radio Station" = "Включить радиостанцию";
-"Play ${song}" = "Включить ${song}";
-"Play ${station}" = "Включить ${station}";

@@ -1,4 +1,0 @@
-"Play a song in ${applicationName}" = "${applicationName}で曲を再生して";
-"Play the song ${song} in ${applicationName}" = "${applicationName}で曲の${song}を再生して";
-"Play radio in ${applicationName}" = "${applicationName}でラジオを再生して";
-"Play ${station} radio in ${applicationName}" = "${applicationName}でラジオ局の${station}を再生して";

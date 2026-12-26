@@ -295,7 +295,3 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Unduhan Wi-Fi saja";
 "Your music. One wheel." = "Musik Anda. Satu roda.";
-"Play Song" = "Putar lagu";
-"Play Radio Station" = "Putar stasiun radio";
-"Play ${song}" = "Putar ${song}";
-"Play ${station}" = "Putar ${station}";

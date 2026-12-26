@@ -14,18 +14,6 @@ Choose **Lyrics**, then **Show lyrics**. Timed lines follow playback and tapping
 
 Long-press the wheel **Previous** or **Next** buttons (or the inside round buttons) to seek backward or forward through the current track.
 
-## Shortcuts
-
-Connect openPod to your Navidrome server, then open the Shortcuts app on your iPhone.
-
-1. Create a shortcut and search for **openPod** in the action picker.
-2. Choose **Play Song** or **Play Radio Station**. Select a song or station from your library. Station names omit country prefixes and tags, and favorites appear first.
-3. Save the shortcut and tap it to test playback. If you change servers or accounts, select the item again. For songs, also check the selected music library.
-
-The [website examples](https://open-pod.de/#shortcuts) play items from the public demo library in your browser. They do not invoke Siri. Direct Siri voice commands have not been verified on a physical iPhone.
-
-To start radio after an alarm, use Shortcuts → Automation → Alarm → Is Stopped. Pick the alarm, choose Run Immediately and add the saved shortcut. Keep a normal alarm sound in Clock. Radio playback depends on the network, the station and media volume. Unlock the iPhone once after restarting it so openPod can read the saved login.
-
 ## Playback and sync
 
 - **Wi-Fi** defaults to 320 kbps MP3 and **Cellular / other** to 160 kbps MP3. Choose Original for untranscoded audio. Lossless playback needs a lossless source and a supported codec. Compatible tracks can stream directly. For a converted stream, openPod buffers the complete track in a temporary file before playback so the player can seek reliably. This can delay the start of longer tracks.

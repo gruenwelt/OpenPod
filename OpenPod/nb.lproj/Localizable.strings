@@ -295,7 +295,3 @@
 "Wi-Fi" = "Wi-Fi";
 "Wi-Fi only downloads" = "Kun Wi-Fi nedlastinger";
 "Your music. One wheel." = "Din musikk. Ett hjul.";
-"Play Song" = "Spill sang";
-"Play Radio Station" = "Spill radiostasjon";
-"Play ${song}" = "Spill ${song}";
-"Play ${station}" = "Spill ${station}";
