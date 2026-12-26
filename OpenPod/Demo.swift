@@ -1,6 +1,13 @@
 import SwiftUI
 import WebKit
 
+enum DuoLayout {
+    // Rotating the cover changes its orientation, not its display role.
+    static func showsLibrary(_ size: CGSize) -> Bool {
+        min(size.width, size.height) >= 490
+    }
+}
+
 /// The demo only talks to the public player. It has no access to the user's server or credentials.
 struct DemoTour: View {
     let finish: () -> Void
@@ -125,7 +132,7 @@ struct DemoTour: View {
 
     var body: some View {
         GeometryReader { geo in
-            let inside = min(geo.size.width,geo.size.height) >= 490
+            let inside = DuoLayout.showsLibrary(geo.size)
             let showingSettings = inside && !finished && (step ?? -1) >= settingsStart
             let advancing = ready && !failed && inside && !paused && !finished && scenePhase == .active
             VStack(spacing:6) {

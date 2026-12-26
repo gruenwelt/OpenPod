@@ -12,7 +12,7 @@ Open `OpenPod.xcodeproj` in Xcode and run the OpenPod scheme on an iPhone simula
 
 The first launch offers a guided preview using openPod’s public sample library. Skip it at any time or replay it from Settings → Support → Show demo. The preview does not use your personal library or credentials.
 
-Connect to Navidrome with your server URL, username and password. Include any base path in the URL. Use HTTPS with a trusted certificate. Plain HTTP is supported for private IPv4 addresses and local hosts on trusted networks. HTTP traffic and radio streams are unencrypted. Keep authentication tokens and signed URLs out of shared logs.
+Connect to Navidrome with your server URL, username and password. Include any base path in the URL. Use HTTPS with a trusted certificate. Plain HTTP is supported for private IPv4 addresses and local hosts on trusted networks. Use HTTPS for internet radio. Plain HTTP is unencrypted and can be blocked by iOS. Keep authentication tokens and signed URLs out of shared logs.
 
 Turn the wheel to scroll. Press the center to select or MENU to go back. On Now playing the wheel adjusts playback volume. Hold a song on either screen for Track tools. Browse → Downloads shows local copies. Settings → Disconnect removes your saved login.
 

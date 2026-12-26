@@ -510,14 +510,16 @@ struct Deck: View {
             } else {
             Group {
                 GeometryReader { geo in
-                    if geo.size.width >= 490 || geo.size.width > geo.size.height {
+                    if DuoLayout.showsLibrary(geo.size) {
                         InsideLibrary(player:player, server:server,
                             connect:{ signingIn = true },
                             preferences:{ preferences = true }, favoriteChanged:applyFavorite).id(prefsRevision)
                             .padding(geo.safeAreaInsets)
                     } else {
-                    let scale = min(geo.size.width/344,geo.size.height/500)
-                    VStack(spacing:13) {
+                    let landscape = geo.size.width > geo.size.height
+                    let layout = landscape ? AnyLayout(HStackLayout(spacing:24)) : AnyLayout(VStackLayout(spacing:13))
+                    let scale = landscape ? min(geo.size.width/610,geo.size.height/328) : min(geo.size.width/344,geo.size.height/500)
+                    layout {
                         display.padding(6).frame(width:234,height:188)
                             .background(dark ? (lcd == 1 ? Color(red:0.11,green:0.18,blue:0.14) : lcd == 2 ? Color(white:0.13) : Color(red:0.07,green:0.11,blue:0.22)) : lcd == 1 ? Color(red:0.85,green:0.87,blue:0.74) : lcd == 2 ? Color(white:0.89) : Color(red:0.84,green:0.88,blue:1))
                             .clipShape(RoundedRectangle(cornerRadius:8))
@@ -827,6 +829,26 @@ struct Deck: View {
                         .frame(width:d*0.278,height:d*0.278)
                         .shadow(color:.white,radius:1,y:1)
                 }.accessibilityLabel("Select")
+                    .accessibilityValue(Text(verbatim: wheelValue))
+                    .accessibilityAdjustableAction { direction in
+                        switch direction {
+                        case .increment: adjustWheel(1)
+                        case .decrement: adjustWheel(-1)
+                        @unknown default: break
+                        }
+                    }
+                    .accessibilityActions {
+                        if let song = toolsTarget() {
+                            Button("Track tools") { toolsFor = song }
+                        } else if page.action == "radio", page.rows.indices.contains(page.cursor) {
+                            let id = page.rows[page.cursor].id
+                            if page.stations.contains(where:{ $0.id == id }) {
+                                Button(radioFavorites.isFavorite(id) ? "Remove from favorites" : "Add to favorites") {
+                                    toggleRadioFavorite(id)
+                                }
+                            }
+                        }
+                    }
             }.frame(width:d,height:d).foregroundStyle(Color(red:0.62,green:0.63,blue:0.66)).font(.system(size:12,weight:.bold,design:.rounded))
             .background(FeedbackSurface(feedback:feedback))
             .simultaneousGesture(DragGesture(minimumDistance:6).onChanged { v in
@@ -837,25 +859,36 @@ struct Deck: View {
                 let delta = atan2(sin(a-old),cos(a-old))
                 if abs(delta)>Double(Options.number("wheel",26))/100 {
                     angle = a
-                    let step = delta>0 ? 1 : -1
-                    if page.action == "playing" {
-                        let before = player.outputVolume
-                        player.outputVolume = min(20,max(0,(before * 20).rounded() + Float(step))) / 20
-                        volumeUntil = Date().addingTimeInterval(1.5)
-                        if player.outputVolume != before { feedback.tick() }
-                    } else {
-                        let next = max(0,min(page.rows.count-1,page.cursor+step))
-                        if next != page.cursor {
-                            pages[pages.count-1].cursor = next
-                            feedback.tick()
-                        } else if !page.rows.isEmpty {
-                            feedback.edge()
-                        }
-                    }
+                    adjustWheel(delta > 0 ? 1 : -1)
                 }
             }.onEnded { _ in angle = nil })
             .frame(maxWidth:.infinity,maxHeight:.infinity)
         }.aspectRatio(1,contentMode:.fit)
+    }
+    private var wheelValue: String {
+        if page.action == "playing" {
+            return NSLocalizedString("Volume",comment:"") + " " + Double(player.outputVolume).formatted(.percent.precision(.fractionLength(0)))
+        }
+        guard page.rows.indices.contains(page.cursor) else { return "" }
+        let item = page.rows[page.cursor]
+        return page.action == "menu" ? NSLocalizedString(item.label,comment:"") : item.label
+    }
+
+    private func adjustWheel(_ step: Int) {
+        if page.action == "playing" {
+            let before = player.outputVolume
+            player.outputVolume = min(20,max(0,(before * 20).rounded() + Float(step))) / 20
+            volumeUntil = Date().addingTimeInterval(1.5)
+            if player.outputVolume != before { feedback.tick() }
+        } else {
+            let next = max(0,min(page.rows.count-1,page.cursor+step))
+            if next != page.cursor {
+                pages[pages.count-1].cursor = next
+                feedback.tick()
+            } else if !page.rows.isEmpty {
+                feedback.edge()
+            }
+        }
     }
     func toolsTarget() -> Record? {
         if page.action == "playing" { return player.radio ? nil : player.track }

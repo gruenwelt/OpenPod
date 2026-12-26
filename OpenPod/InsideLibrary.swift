@@ -111,7 +111,7 @@ struct InsideLibrary: View {
     @ViewState private var loading = false
     @ViewState private var refresh = 0
     @ViewState private var message = ""
-    private let blue = Color(red:0.19,green:0.41,blue:0.75)
+    private let blue = Color(red:0.39,green:0.25,blue:0.76)
     private let edge = Color(white:0.38)
     private var chrome: LinearGradient {
         LinearGradient(colors:dark ? [Color(white:0.32),Color(white:0.19)] : [.white,Color(white:0.95),Color(white:0.82)],startPoint:.top,endPoint:.bottom)
@@ -120,7 +120,11 @@ struct InsideLibrary: View {
     var body: some View {
         GeometryReader { geo in
             VStack(spacing:6) {
-                Text("openPod").font(.system(size:13)).padding(.top,4)
+                HStack(spacing:5) {
+                    Image("WheelLogo").resizable().scaledToFit().frame(width:14,height:18)
+                        .foregroundStyle(dark ? Color.white : blue).accessibilityHidden(true)
+                    Text("openPod").font(.system(size:14,weight:.semibold,design:.rounded))
+                }.padding(.top,4)
                 toolbar
                 HStack(spacing:8) {
                     sidebar.frame(width:max(142,geo.size.width*0.19))
@@ -475,7 +479,7 @@ struct InsideLibrary: View {
                                         Button { radioFavorites.toggle(station.id) } label: {
                                             Image(systemName:favorite ? "heart.fill" : "heart")
                                                 .foregroundStyle(active ? Color.white : favorite ? Color.pink : Color.gray)
-                                                .frame(width:42,height:40).contentShape(Rectangle())
+                                                .frame(width:44,height:44).contentShape(Rectangle())
                                         }.accessibilityLabel((favorite ? "Remove " : "Add ") + station.displayName + (favorite ? " from favorites" : " to favorites"))
                                     }.background(active ? blue : paper).foregroundStyle(active ? Color.white : Color.primary)
                                     Divider()
@@ -571,6 +575,7 @@ struct InsideLibrary: View {
             .frame(width:34,height:25)
             .background(chrome,in:RoundedRectangle(cornerRadius:6))
             .overlay(RoundedRectangle(cornerRadius:6).stroke(edge))
+            .frame(width:44,height:44).contentShape(Rectangle())
     }
 
     func key(_ symbol:String,_ title:String,active:Bool = false,_ action:@escaping () -> Void) -> some View {
@@ -581,7 +586,7 @@ struct InsideLibrary: View {
 
     var footer: some View {
         let rows = visible
-        return HStack(spacing:7) {
+        return HStack(spacing:2) {
             key("arrow.clockwise","Refresh",active:loading) { refresh += 1 }
             key("shuffle","Shuffle",active:player.shuffle) { player.setShuffle(!player.shuffle) }
                 .accessibilityValue(player.shuffle ? "On" : "Off")

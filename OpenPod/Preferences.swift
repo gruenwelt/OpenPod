@@ -90,7 +90,7 @@ struct Preferences: View {
                 aboutSection
                 Section("Support") {
                     Button { dismiss(); showDemo() } label: { Label("Show demo", systemImage:"play.rectangle") }
-                    Link(destination:URL(string:"https://open-pod.de/#privacy")!) { Label("Privacy",systemImage:"lock") }
+                    Link(destination:URL(string:"https://open-pod.de/privacy.html")!) { Label("Privacy",systemImage:"lock") }
                     Menu {
                         feedback("Report a bug","ladybug","Bug","What happened? What did you expect? Include steps to reproduce.")
                         feedback("Suggest an idea","lightbulb","Idea","What would you like to do in openPod?")

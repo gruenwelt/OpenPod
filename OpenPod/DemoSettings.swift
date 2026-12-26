@@ -230,8 +230,8 @@ struct DemoSettings: View {
                     Row("Load internet radio", "antenna.radiowaves.left.and.right"),
                     Row("Favorites", "heart.fill", .link),
                     Row("Add to favorites", "heart"),
-                    Row(locale.localizedString(forRegionCode: "FR") ?? "FR", "globe", .link),
-                    Row("RFI English", "radio", .value(["English", "International", "News"].map(name).joined(separator: " · ")))
+                    Row(locale.localizedString(forRegionCode: "GB") ?? "GB", "globe", .link),
+                    Row("BBC World Service", "radio", .value(["News", "Talk"].map(name).joined(separator:" · ")))
                 ], compact)
             case .playlist:
                 group([Row("Playlist name", "music.note.list", .value("openPod Sessions"))], compact)

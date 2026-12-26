@@ -27,7 +27,7 @@ Unfold your iPhone Duo and the same song keeps playing. Browse artists and album
 
 No ads. No rating popups. No subscription or separate openPod account. You decide whether to send listening history to Navidrome.
 
-Try the guided demo with sample music and international radio. To stream your own music, connect your Navidrome server. Streaming requires a network connection. Lyrics, artwork and recommendations depend on your server and available metadata. Radio and artwork may connect to external providers.
+Try the guided demo with sample music and live internet radio. To stream your own music, connect your Navidrome server. Streaming requires a network connection. Lyrics, artwork and recommendations depend on your server and available metadata. Radio and artwork may connect to external providers.
 
 ## Keywords
 
@@ -49,4 +49,4 @@ music,streaming,self-hosted,offline,playlist,lyrics,album,library,retro,server,s
 
 ## Review notes
 
-The guided demo loads a public sample library. Skip opens the sign-in screen. Replay the guide from Settings → Support → Show demo. For the native library, use the separate Navidrome review login provided in App Store Connect. Include the server base path when signing in. Hold a song on either screen to open Track tools. Radio station availability depends on the provider and region.
+The guided demo loads a public sample library. Skip opens the sign-in screen. Replay the guide from Settings → Support → Show demo. For the native library, use the separate Navidrome review login provided in App Store Connect. Include the server base path when signing in. Hold a song on either screen to open Track tools. Under Radio → United Kingdom, choose BBC World Service. Playback connects directly to the station’s streaming provider. Availability can vary by region. No broadcast is hosted, recorded or offered for download by openPod. On the cover, use the wheel to select a song. Unfold to browse the library. Real stations are supplied by the listener’s own server.
